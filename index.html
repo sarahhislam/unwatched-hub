@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNWATCHED Hub — Organize, Track & Launch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #0d1226;         /* Deep dark navy background */
+      --navy-surface: #131936; /* Neon Navy card surface */
+      --navy-card: #192142;    /* Slightly lifted card surface */
+      --sky: #b7d1ea;          /* Nantucket Breeze */
+      --quietude: #bdd3e2;     /* Quietude */
+      --ink: #f4f7fb;          /* Crisp light text */
+      --muted: #b8c7dc;        /* Soft slate muted text */
+      --border: #2a3763;       /* Subtle navy border */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--navy);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .topbar {
+      background: #090d1c;
+      color: #fff;
+      border-bottom: 2px solid var(--sky);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      background: var(--sky);
+      color: var(--navy);
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #cdd9ea;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: rgba(183, 209, 234, 0.18);
+      color: #fff;
+    }
+
+    /* MAIN */
+    .main-content {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .hero-card {
+      background: var(--navy-surface);
+      color: #fff;
+      padding: 2.25rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      border-left: 8px solid var(--sky);
+    }
+
+    .network-banner {
+      background: linear-gradient(135deg, #192142 0%, #131936 100%);
+      border: 1.5px solid var(--sky);
+      border-radius: 6px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .network-banner h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .network-banner p {
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 0.96rem;
+    }
+
+    .network-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 0.5rem;
+    }
+
+    h1, h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      max-width: 18ch;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-sub {
+      max-width: 58ch;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-gap {
+      margin-top: 1.5rem;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.1rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-amber,
+    .btn-navy {
+      background: var(--sky);
+      color: var(--navy);
+    }
+
+    .btn-amber:hover,
+    .btn-navy:hover {
+      background: var(--quietude);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border-color: var(--sky);
+    }
+
+    /* GRIDS & CARDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--navy-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--ink);
+    }
+
+    .card-dark {
+      background: var(--navy-card);
+      color: #fff;
+      border-color: var(--sky);
+    }
+
+    .card-dark .muted {
+      color: var(--muted);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .mt-auto {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      align-self: flex-start;
+    }
+
+    .badge-navy {
+      background: var(--sky);
+      color: var(--navy);
+    }
+
+    .badge-blue {
+      background: var(--quietude);
+      color: var(--navy);
+    }
+
+    .badge-amber {
+      background: #23315e;
+      color: var(--sky);
+      border: 1px solid var(--sky);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--quietude);
+      color: var(--navy);
+    }
+
+    .chip-wip {
+      background: transparent;
+      color: var(--sky);
+      border: 1px dashed var(--sky);
+    }
+
+    /* JOIN / CHECKLIST */
+    .role-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      background: var(--navy-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .role-pill.active {
+      background: var(--sky);
+      color: var(--navy);
+      border-color: var(--sky);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #0a0f1f;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sky);
+      transition: width 0.2s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sky);
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .faq-item {
+      background: var(--navy-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.2rem;
+    }
+
+    .faq-item[open] {
+      border-color: var(--sky);
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--sky);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 0.6rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cta-banner {
+      margin-top: 1.5rem;
+      background: var(--navy-card);
+      border: 1.5px solid var(--sky);
+      border-radius: 6px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* CHAPTERS & RECORDS */
+    .step-list {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .search-row {
+      margin-bottom: 1rem;
+    }
+
+    .input {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      background: var(--navy-surface);
+      color: #fff;
+    }
+
+    .input::placeholder {
+      color: #8fa3c2;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--navy-surface);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      background: #090d1c;
+      color: var(--sky);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-box {
+      background: #090d1c;
+      color: #e6eef7;
+      padding: 1rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #090d1c;
+      color: var(--muted);
+      padding: 1.2rem 0;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer a {
+      color: var(--sky);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-tab-trigger="home">
+        <span class="brand-mark">U</span>
+        <span class="brand-text">UNWATCHED</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-tab="home">Home</button>
+        <button type="button" class="nav-btn" data-tab="join">Join</button>
+        <button type="button" class="nav-btn" data-tab="chapters">Chapters</button>
+        <button type="button" class="nav-btn" data-tab="records">Records</button>
+        <button type="button" class="nav-btn" data-tab="tools">Tools</button>
+      </nav>
+
+      <a
+        href="https://calendar.app.google/2FsZfKcoyU5da3bC9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-amber btn-sm"
+      >
+        Book a Call
+      </a>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-panel active">
+      <!-- NETWORKING FIRST -->
+      <div class="network-banner">
+        <div>
+          <span class="eyebrow">NATIONAL NETWORK &amp; QUARTERLY EVENTS</span>
+          <h2>Plug Into a National Network of Campaign Organizers</h2>
+          <p>
+            When you join UNWATCHED, you get direct access to well-known organizers from across the country who have worked on major campaigns—plus quarterly in-person networking events in Michigan.
+          </p>
+          <div class="network-pills">
+            <span class="chip">Zarang Mondani Campaign</span>
+            <span class="chip">Abdul Campaign</span>
+            <span class="chip">Kamala Harris Campaign</span>
+            <span class="chip chip-wip">Quarterly MI Networking Events</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber" data-tab-trigger="join">Join the Network →</button>
+      </div>
+
+      <div class="hero-card">
+        <span class="eyebrow">GET THE FLOCK OUT • ORGANIZING HUB</span>
+        <h1>THE GO-TO HUB FOR NEW MEMBERS, CAMPUS CHAPTERS &amp; PUBLIC RECORDS.</h1>
+        <p class="hero-sub">
+          Everything you need to onboard into UNWATCHED, launch a university chapter, pull Flock Safety &amp; ALPR contracts, and run local campaigns—all in one place.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-amber" data-tab-trigger="join">Start Member Onboarding</button>
+          <button type="button" class="btn btn-outline-light" data-tab-trigger="chapters">Launch a Campus Chapter</button>
+        </div>
+      </div>
+
+      <div class="grid-3 section-gap">
+        <article class="card">
+          <span class="badge badge-navy">CITY CHAPTER</span>
+          <h3>Detroit, MI</h3>
+          <p><strong>Lead:</strong> Sarah</p>
+          <p><strong>Focus:</strong> Getting Flock out — no-sharing ordinance &amp; ALPR oversight.</p>
+          <p class="muted">Allies: Wayne State, MIRC, CAIR, UAW</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">CITY CHAPTER</span>
+          <h3>Miami, FL</h3>
+          <p><strong>Lead:</strong> Esosa</p>
+          <p><strong>Focus:</strong> Getting Flock out — keeping camera suspensions permanent.</p>
+          <p class="muted">Allies: Univ. of Miami, FIU, 32BJ SEIU, UNITE HERE 355, FLIC, ACLU FL</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">CAMPUS CHAPTER</span>
+          <h3>University of Michigan</h3>
+          <p><strong>Lead:</strong> Grace</p>
+          <p><strong>Focus:</strong> Campus surveillance audit, student privacy policy &amp; FOIA transparency.</p>
+          <p class="muted">City: Ann Arbor, MI</p>
+        </article>
+      </div>
+
+      <div class="section-header section-gap">
+        <span class="eyebrow">WHY JOIN UNWATCHED</span>
+        <h2>Real Impact. Resume-Ready Experience.</h2>
+        <p class="muted">Build tangible skills while pushing back against mass surveillance—open to students and community members.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-navy">PRE-LAW &amp; LAW</span>
+          <h3>Take On Massive Corporations</h3>
+          <p>Hands-on FOIA/CPRA/TPIA requests, municipal ordinances, and contract oversight that stand out on law school applications.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">PRE-MED &amp; HEALTH</span>
+          <h3>Advocate for Communities</h3>
+          <p>Stand up for people who are under-surveilled, over-policed, and underserved—meaningful advocacy for med school resumes.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">ENGINEERING &amp; DATA</span>
+          <h3>Analyze Real FOIA Data</h3>
+          <p>Clean, visualize, and investigate real ALPR audit logs and contract spreadsheets alongside Michigan quarterly networking meetups.</p>
+        </article>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3>Ready to pick your lane?</h3>
+          <p class="muted">Explore open roles (Data Analytics, Social Media, Graphic Design, Authors) and our first-30-days checklist.</p>
+        </div>
+        <button type="button" class="btn btn-amber" data-tab-trigger="join">Explore Roles &amp; Join →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: JOIN (WHY JOIN + OPEN ROLES + ONBOARDING CHECKLIST + FAQ) -->
+    <section id="tab-join" class="tab-panel">
+      <div class="section-header">
+        <span class="eyebrow">WHY JOIN UNWATCHED</span>
+        <h2>Real Impact. Resume-Ready Experience.</h2>
+        <p class="muted">Whether you're in college or out in the community, there is a lane for you to build skills and push back against mass surveillance.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-navy">PRE-LAW &amp; LAW</span>
+          <h3>Take On Massive Corporations</h3>
+          <p>Work on live public-records (FOIA/CPRA/TPIA) requests, municipal ordinances, and contract oversight—hands-on civil rights work that stands out on law school applications.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">PRE-MED &amp; HEALTH</span>
+          <h3>Advocate for Vulnerable Communities</h3>
+          <p>Stand up for the rights and well-being of people who are under-surveilled, over-policed, and underserved—meaningful community advocacy for med school resumes.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">ENGINEERING &amp; DATA</span>
+          <h3>Analyze Real FOIA Data</h3>
+          <p>Turn messy government records, ALPR audit logs, and contract spreadsheets into clear visualizations, trackers, and investigative stories.</p>
+        </article>
+      </div>
+
+      <div class="section-header section-gap">
+        <span class="eyebrow">OPEN ROLES • STUDENTS &amp; COMMUNITY</span>
+        <h2>Where We Need You Right Now</h2>
+        <p class="muted">These roles can count as part of a campus chapter or be done independently from anywhere.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-navy">OPEN ROLE</span>
+          <h3>Data Analytics &amp; FOIA Analysis</h3>
+          <p class="muted">Great for engineering, CS, and data students—clean, analyze, and visualize incoming FOIA/ALPR datasets and municipal contracts.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">OPEN ROLE</span>
+          <h3>Social Media Manager</h3>
+          <p class="muted">Run short-form video, campaign carousels, and community engagement across Instagram (@unwatchedorg) and TikTok.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">OPEN ROLE</span>
+          <h3>Graphic Designer</h3>
+          <p class="muted">Design campaign slides, flyers, stickers, and shareable visual explainers that make surveillance policy easy to understand.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-navy">OPEN ROLE</span>
+          <h3>Authors &amp; Writers</h3>
+          <p class="muted">Draft Substack essays, op-eds, research briefs, and local story pitches covering surveillance oversight and community organizing.</p>
+        </article>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.2rem;">MICHIGAN COMMUNITY</span>
+          <h3>Quarterly In-Person Networking Events</h3>
+          <p class="muted">If you live in Michigan, we're planning quarterly get-togethers to connect, collaborate, and build your network with fellow organizers, students, and creatives.</p>
+        </div>
+        <a
+          href="https://calendar.app.google/2FsZfKcoyU5da3bC9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-amber"
+        >
+          Get Plugged In
+        </a>
+      </div>
+
+      <div class="section-header section-gap">
+        <span class="eyebrow">NEW MEMBER ONBOARDING</span>
+        <h2>Pick Your Lane &amp; Complete Your First 30 Days</h2>
+        <p class="muted">Progress is saved automatically in your browser—no account required.</p>
+      </div>
+
+      <div class="role-selector" id="role-selector">
+        <button type="button" class="role-pill active" data-role="organizer">Campus Organizer</button>
+        <button type="button" class="role-pill" data-role="foia">FOIA &amp; Records</button>
+        <button type="button" class="role-pill" data-role="data">Data Analytics</button>
+        <button type="button" class="role-pill" data-role="media">Social, Design &amp; Writing</button>
+        <button type="button" class="role-pill" data-role="policy">Policy &amp; Legal</button>
+      </div>
+
+      <div class="card section-gap">
+        <div class="progress-header">
+          <h3 id="role-title">Campus Organizer Track</h3>
+          <span id="progress-label" class="badge badge-navy">0% complete</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <ul id="checklist-items" class="checklist"></ul>
+      </div>
+
+      <div class="section-header section-gap">
+        <span class="eyebrow">FAQ</span>
+        <h2>Quick Answers Before You Jump In</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How many hours a week is this?</summary>
+          <p>Most volunteers put in about 2–5 hours a week depending on exams and campaigns. You can pick up a single self-contained task—like one FOIA request, one data cleanup, or one graphic—and scale up whenever you have time.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I have to be a student or live in Michigan?</summary>
+          <p>No. While our campus chapters and quarterly networking meetups are centered around Michigan and Florida right now, anyone can join remotely to help with FOIA requests, data analytics, social media, graphic design, or writing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I'm not comfortable doing public-facing work?</summary>
+          <p>Totally fine—most of our behind-the-scenes work doesn't require being on camera or speaking at city council. Data analytics, FOIA filing, contract tracking, writing, and graphic design are all huge wins you can do quietly from your laptop.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do I need Signal and Proton Mail?</summary>
+          <p>We use Signal for encrypted group chats and Proton Mail for FOIA requests and sensitive records so everyone's contact info, sources, and strategy stay protected.</p>
+        </details>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3>Finished the checklist?</h3>
+          <p class="muted">Book a quick 1-on-1 kickoff call to get plugged into your local team and Signal/Proton channels.</p>
+        </div>
+        <a
+          href="https://calendar.app.google/2FsZfKcoyU5da3bC9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-navy"
+        >
+          Book Onboarding Call
+        </a>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHAPTERS (NORMAL vs CAMPUS CHAPTERS) -->
+    <section id="tab-chapters" class="tab-panel">
+      <div class="section-header">
+        <span class="eyebrow">CHAPTER NETWORK</span>
+        <h2>City Chapters vs. Campus Chapters</h2>
+        <p class="muted">Two lanes working together to get Flock out and keep communities unwatched.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-navy">CITY / REGIONAL CHAPTERS</span>
+          <h3>Normal (City) Chapters</h3>
+          <p class="muted">Coalition-driven city teams targeting municipal police contracts, city council ordinances, and town halls.</p>
+          <ul class="step-list" style="margin-top: 0.4rem;">
+            <li><strong>Detroit, MI</strong> (Lead: Sarah) — No-sharing ordinance &amp; oversight</li>
+            <li><strong>Miami, FL</strong> (Lead: Esosa) — Keeping Flock suspensions permanent</li>
+            <li><strong>Ann Arbor, MI</strong> (Lead: Grace) — Campus surveillance audit, student privacy policy &amp; FOIA transparency</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">CAMPUS CHAPTERS</span>
+          <h3>University Chapters</h3>
+          <p class="muted">Student-led chapters auditing campus PD tech, mobilizing peers, running tabling, and pressuring university admin.</p>
+          <p style="margin-top: 0.4rem;"><strong>Active Campus Chapters (5):</strong></p>
+          <div class="chip-list">
+            <span class="chip">Wayne State (Detroit, MI)</span>
+            <span class="chip">Univ. of Miami (Miami, FL)</span>
+            <span class="chip">FIU (Miami, FL)</span>
+            <span class="chip">Grand Valley State (Allendale, MI)</span>
+            <span class="chip">U-Mich (Ann Arbor, MI — Lead: Grace)</span>
+          </div>
+          <p style="margin-top: 0.65rem;"><strong>Expanding / In Outreach (6):</strong></p>
+          <div class="chip-list">
+            <span class="chip chip-wip">MSU (East Lansing, MI)</span>
+            <span class="chip chip-wip">UChicago (Chicago, IL)</span>
+            <span class="chip chip-wip">CU Boulder (Boulder, CO)</span>
+            <span class="chip chip-wip">Richmond (Richmond, VA)</span>
+            <span class="chip chip-wip">Brown (Providence, RI)</span>
+            <span class="chip chip-wip">Miami of Ohio (Oxford, OH)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap">
+        <div class="card">
+          <h3>Campus Launch Checklist</h3>
+          <ol class="step-list">
+            <li><strong>Find 2–3 core co-leads</strong> to split organizing, records, and social duties.</li>
+            <li><strong>Map campus &amp; city targets:</strong> check whether campus PD or local police hold Flock/ALPR contracts.</li>
+            <li><strong>Register as a student org</strong> or partner with an existing pre-law, civil rights, or labor group.</li>
+            <li><strong>Host a "Get the Flock Out" kickoff</strong> with flyers, stickers, and a 15-minute Know Your Rights primer.</li>
+          </ol>
+        </div>
+
+        <div class="card card-dark">
+          <span class="badge badge-amber">NEW UNIVERSITIES</span>
+          <h3>Start Your Chapter</h3>
+          <p>Don't see your school listed? Book a kickoff call and we'll walk you through your local contract data, coalition mapping, and first campus event.</p>
+          <a
+            href="https://calendar.app.google/2FsZfKcoyU5da3bC9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-amber mt-auto"
+          >
+            Book a Chapter Launch Call
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RECORDS (FOIA & CONTRACTS) -->
+    <section id="tab-records" class="tab-panel">
+      <div class="section-header">
+        <span class="eyebrow">PUBLIC RECORDS &amp; FOIA</span>
+        <h2>Contract Tracker &amp; Request Templates</h2>
+        <p class="muted">Check active and expanding cities before filing so we don't duplicate FOIA requests.</p>
+      </div>
+
+      <div class="search-row">
+        <input
+          type="text"
+          id="city-search"
+          class="input"
+          placeholder="Search city, state, or campus (e.g., Detroit, Dallas, Ann Arbor)..."
+        />
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>City / Agency</th>
+              <th>Vendor</th>
+              <th>Status</th>
+              <th>Priority Campaign Focus</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card section-gap">
+        <div class="progress-header">
+          <h3>Quick Copy: FOIA / Public Records Request Starter</h3>
+          <button type="button" class="btn btn-navy btn-sm" id="copy-foia-btn">Copy Template</button>
+        </div>
+        <pre id="foia-template" class="code-box">Subject: Public Records Request — Automated License Plate Reader (ALPR) Contracts &amp; Audit Logs
+
+To the Records Custodian,
+
+Pursuant to state public records law, I request electronic copies of:
+1. Any current or expired contracts, invoices, or amendments between your agency and Flock Group, Inc. (Flock Safety) or other ALPR vendors.
+2. Policies governing ALPR data retention, third-party sharing, and access permissions.
+3. Audit logs showing external agency searches over the past 12 months.
+
+Please deliver records electronically to avoid copying fees. Thank you.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: TOOLS (POCKET SHIELD, PODCAST & COMMS) -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="section-header">
+        <span class="eyebrow">FIELD TOOLS &amp; PROTOCOLS</span>
+        <h2>Safety, Rights, Podcast &amp; Internal Norms</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-navy">FIELD APP</span>
+          <h3>Pocket Shield</h3>
+          <p>Offline-capable, zero-data PWA with Encounter Shield, Warrant Scanner, and multi-language rights scripts.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">COMMS NORMS</span>
+          <h3>Why Signal &amp; Proton?</h3>
+          <p><strong>Signal</strong> gives us end-to-end encrypted, disappearing group chats so internal organizing strategy stays private.</p>
+          <p><strong>Proton Mail</strong> is zero-access encrypted email with no ad tracking—we use it for FOIA requests, sensitive records, and press outreach so our contacts and documents aren't exposed.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">PODCAST &amp; PRESS</span>
+          <h3>The UNWATCHED Podcast</h3>
+          <p>Co-hosted by Sarah, Esosa, and Noah—breaking down mass surveillance, ALPR fights, and youth organizing with featured guests including Seb (Bloc Party) and Will C.</p>
+          <a
+            href="https://unwatchedorg.substack.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-navy btn-sm mt-auto"
+          >
+            Read &amp; Listen on Substack →
+          </a>
+        </article>
+        <article class="card">
+          <span class="badge badge-amber">SOCIAL &amp; WRITING</span>
+          <h3>@unwatchedorg</h3>
+          <p>Follow our channels for campaign carousels, town hall updates, essays, and short-form video.</p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-top: auto;">
+            <a
+              href="https://www.instagram.com/unwatchedorg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-navy btn-sm"
+            >
+              Instagram →
+            </a>
+            <a
+              href="https://unwatchedorg.substack.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-navy btn-sm"
+            >
+              Substack →
+            </a>
+            <a
+              href="https://www.tiktok.com/@unwatchedorg?lang=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-navy btn-sm"
+            >
+              TikTok →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>UNWATCHED Organizing Hub</span>
+      <a
+        href="https://calendar.app.google/2FsZfKcoyU5da3bC9"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Book a Call
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // --- TAB NAVIGATION ---
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    function switchTab(tabName) {
+      navBtns.forEach((btn) =>
+        btn.classList.toggle("active", btn.dataset.tab === tabName)
+      );
+      tabPanels.forEach((panel) =>
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`)
+      );
+    }
+
+    navBtns.forEach((btn) =>
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab))
+    );
+
+    document.querySelectorAll("[data-tab-trigger]").forEach((el) =>
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab(el.dataset.tabTrigger);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+    );
+
+    // --- ROLE-BASED ONBOARDING CHECKLIST (localStorage) ---
+    const ROLE_DATA = {
+      organizer: {
+        title: "Campus Organizer Track",
+        tasks: [
+          "Read the one-page UNWATCHED onboarding brief",
+          "Book a 1-on-1 intro call via Google Calendar",
+          "Join Signal for team strategy & set up Proton Mail",
+          "Map 2–3 potential student or community ally groups on your campus"
+        ]
+      },
+      foia: {
+        title: "FOIA & Public Records Track",
+        tasks: [
+          "Check the Records tab to avoid duplicating existing city requests",
+          "Set up a Proton email for handling sensitive records",
+          "Submit your first ALPR/Flock contract request using the starter template",
+          "Log request dates and responses in the shared Airtable tracker"
+        ]
+      },
+      data: {
+        title: "Data Analytics Track",
+        tasks: [
+          "Review incoming FOIA/ALPR contract spreadsheets and audit logs",
+          "Help clean and standardize city contract fields (dates, cameras, value)",
+          "Spot renewal timelines or unusual third-party sharing patterns",
+          "Turn findings into a simple chart or takeaway for campaigns & writers"
+        ]
+      },
+      media: {
+        title: "Social, Design & Writing Track",
+        tasks: [
+          "Follow @unwatchedorg on Instagram, TikTok, and Substack",
+          "Pick a lane: Social Media Manager, Graphic Designer, or Author/Writer",
+          "Turn one campaign update or FOIA finding into a carousel, video, or essay",
+          "Drop assets into the shared folder & coordinate timing with your lead"
+        ]
+      },
+      policy: {
+        title: "Policy & Legal Track",
+        tasks: [
+          "Review local no-sharing ordinance or suspension language",
+          "Summarize key renewal dates and city council agendas",
+          "Flag vendor contract clauses on data retention and third-party access",
+          "Prep a 2-minute public comment script for the next hearing"
+        ]
+      }
+    };
+
+    let currentRole = "organizer";
+    const rolePills = document.querySelectorAll(".role-pill");
+    const roleTitleEl = document.getElementById("role-title");
+    const checklistEl = document.getElementById("checklist-items");
+    const progressLabel = document.getElementById("progress-label");
+    const progressFill = document.getElementById("progress-fill");
+
+    function getSavedState() {
+      try {
+        return JSON.parse(localStorage.getItem("unwatched_onboarding") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem("unwatched_onboarding", JSON.stringify(state));
+    }
+
+    function renderChecklist(role) {
+      currentRole = role;
+      const data = ROLE_DATA[role];
+      const state = getSavedState();
+      const checkedMap = state[role] || {};
+
+      roleTitleEl.textContent = data.title;
+      checklistEl.innerHTML = "";
+
+      let done = 0;
+      data.tasks.forEach((task, idx) => {
+        const isChecked = !!checkedMap[idx];
+        if (isChecked) done++;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <label>
+            <input type="checkbox" ${isChecked ? "checked" : ""} data-idx="${idx}" />
+            <span>${task}</span>
+          </label>
+        `;
+        checklistEl.appendChild(li);
+      });
+
+      const pct = Math.round((done / data.tasks.length) * 100);
+      progressLabel.textContent = `${pct}% complete`;
+      progressFill.style.width = `${pct}%`;
+
+      checklistEl.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const updated = getSavedState();
+          updated[role] = updated[role] || {};
+          updated[role][cb.dataset.idx] = cb.checked;
+          saveState(updated);
+          renderChecklist(role);
+        });
+      });
+    }
+
+    rolePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        rolePills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderChecklist(pill.dataset.role);
+      });
+    });
+
+    renderChecklist(currentRole);
+
+    // --- RECORDS SEARCH TABLE ---
+    const RECORDS_SAMPLE = [
+      { city: "Detroit, MI (Wayne State)", vendor: "Flock Safety", status: "Active Chapter", focus: "Get Flock out — no-sharing ordinance & oversight" },
+      { city: "Inkster, MI", vendor: "Flock Safety", status: "FOIA / Town Hall", focus: "Get Flock out — community accountability & contract review" },
+      { city: "Miami, FL (UM / FIU)", vendor: "Flock Safety", status: "Active Chapter", focus: "Get Flock out — keeping suspensions permanent" },
+      { city: "Ann Arbor, MI (U-Mich • Lead: Grace)", vendor: "Flock Safety / Campus PD", status: "Active Campus", focus: "Campus surveillance audit, student privacy policy & FOIA transparency" },
+      { city: "Allendale, MI (Grand Valley State)", vendor: "Flock Safety", status: "Active Campus", focus: "Get Flock out — campus & local ALPR mapping" },
+      { city: "Dallas, TX", vendor: "Flock Safety", status: "FOIA / TPIA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "Houston, TX", vendor: "Flock Safety", status: "FOIA / TPIA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "San Diego, CA", vendor: "Flock Safety", status: "FOIA / CPRA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "Los Angeles, CA", vendor: "Flock Safety", status: "FOIA / CPRA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "San Jose, CA", vendor: "Flock Safety", status: "FOIA / CPRA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "New York, NY", vendor: "Flock Safety", status: "FOIA / FOIL Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "Chicago, IL (UChicago)", vendor: "Flock Safety", status: "FOIA / Expanding", focus: "ALPR contract review & campus outreach" },
+      { city: "Atlanta, GA", vendor: "Flock Safety", status: "FOIA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "Indianapolis, IN", vendor: "Flock Safety", status: "FOIA Requested", focus: "ALPR contract, renewal timeline & data-sharing audit" },
+      { city: "East Lansing, MI (MSU)", vendor: "Flock Safety", status: "Expanding", focus: "Get Flock out — chapter outreach & records check" },
+      { city: "Boulder, CO (CU Boulder)", vendor: "Flock Safety", status: "Expanding", focus: "Get Flock out — chapter outreach & records check" },
+      { city: "Richmond, VA (Univ. of Richmond)", vendor: "Flock Safety", status: "Expanding", focus: "Get Flock out — chapter outreach & records check" },
+      { city: "Providence, RI (Brown Univ.)", vendor: "Flock Safety", status: "Expanding", focus: "Get Flock out — chapter outreach & records check" },
+      { city: "Oxford, OH (Miami of Ohio)", vendor: "Flock Safety", status: "Expanding", focus: "Get Flock out — chapter outreach & records check" }
+    ];
+
+    const recordsTbody = document.getElementById("records-tbody");
+    const citySearch = document.getElementById("city-search");
+
+    function renderRecords(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const rows = RECORDS_SAMPLE.filter(
+        (r) =>
+          r.city.toLowerCase().includes(q) ||
+          r.vendor.toLowerCase().includes(q) ||
+          r.status.toLowerCase().includes(q) ||
+          r.focus.toLowerCase().includes(q)
+      );
+
+      recordsTbody.innerHTML = rows.length
+        ? rows
+            .map(
+              (r) => `
+          <tr>
+            <td><strong>${r.city}</strong></td>
+            <td>${r.vendor}</td>
+            <td>${r.status}</td>
+            <td>${r.focus}</td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="4" class="muted">No matching cities yet. Add more from your Airtable export!</td></tr>`;
+    }
+
+    citySearch.addEventListener("input", (e) => renderRecords(e.target.value));
+    renderRecords();
+
+    // --- COPY FOIA TEMPLATE ---
+    const copyBtn = document.getElementById("copy-foia-btn");
+    const foiaTemplate = document.getElementById("foia-template");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(foiaTemplate.textContent);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy Template"), 1800);
+      } catch {
+        copyBtn.textContent = "Copy manually";
+      }
+    });
+  </script>
+</body>
+</html>
