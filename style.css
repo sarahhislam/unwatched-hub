@@ -1,455 +1,742 @@
-\:root {
-  --navy: #0d1226;        /* Deep dark navy background */
-  --navy-surface: #131936;/* Neon Navy card surface */
-  --navy-card: #192142;   /* Slightly lifted card surface */
-  --sky: #b7d1ea;         /* Nantucket Breeze */
-  --quietude: #bdd3e2;    /* Quietude */
-  --ink: #f4f7fb;         /* Crisp light text */
-  --muted: #b8c7dc;       /* Soft slate muted text */
-  --border: #2a3763;      /* Subtle navy border */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unwatched Points &amp; the DC Trip</title>
+<meta name="claude:search" content="A points and leaderboard page for Unwatched, a student-led anti-surveillance group. Members earn points for FOIA requests, writing, graphics, research, partnerships and campus chapter work, and the top scorers win a trip to Washington DC. Filterable points menu by team, bonus multipliers, rank tiers, a three-strike conduct policy and a standings table. Bold comic-book styling in navy, sky blue and signal yellow on newsprint." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0A1A36;          /* Ink navy */
+    --movement:#1E3A9E;     /* Movement blue */
+    --sky:#C3D6FB;          /* Sky blue */
+    --newsprint:#F7F5F0;    /* Newsprint */
+    --electric:#2A7DE1;     /* Electric blue */
+    --red:#B52D30;          /* Protest red */
+    --yellow:#FFD43B;       /* Signal yellow */
+    --black:#16181C;        /* Photocopy black */
+    --rule:3px solid var(--ink);
+    --pop:6px 6px 0 var(--ink);
+    --pop-sm:4px 4px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Inter",system-ui,sans-serif;
+    background:var(--newsprint);
+    color:var(--black);
+    line-height:1.55;
+    background-image:radial-gradient(var(--sky) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .container{width:min(1180px,92%);margin:0 auto}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--ink);border-bottom:5px solid var(--yellow);position:sticky;top:0;z-index:50}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;
+    font-family:"Archivo Black",sans-serif;font-size:1.15rem;letter-spacing:.01em;text-transform:uppercase}
+  .brand-mark{background:var(--yellow);color:var(--ink);width:34px;height:34px;display:grid;place-items:center;
+    font-family:"Archivo Black",sans-serif;font-size:1.2rem;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--electric)}
+  .nav-links{display:flex;gap:.4rem;flex-wrap:wrap}
+
+  .btn{display:inline-block;font-weight:700;font-size:.84rem;padding:.5rem .95rem;border:2px solid var(--ink);
+    cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease;font-family:"Inter",sans-serif}
+  .btn:active{transform:translate(3px,3px);box-shadow:none !important}
+  .btn-primary{background:var(--yellow);color:var(--ink);box-shadow:var(--pop-sm)}
+  .btn-outline{background:var(--newsprint);color:var(--ink);box-shadow:var(--pop-sm)}
+  .btn-ghost{background:transparent;color:#fff;border-color:var(--sky)}
+  .btn-ghost:hover{background:rgba(195,214,251,.18)}
+  .btn-sm{padding:.36rem .7rem;font-size:.79rem}
+
+  main{padding:2rem 0 3.5rem}
+  h1,h2,h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;color:var(--ink);letter-spacing:-.01em}
+  h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:.98;margin-bottom:.5rem}
+  h2{font-size:clamp(1.4rem,2.9vw,2rem);line-height:1.05;margin-bottom:.5rem}
+  h3{font-size:1.05rem;margin-bottom:.3rem}
+
+  .eyebrow{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-size:.86rem;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--yellow);
+    padding:.15rem .55rem;margin-bottom:.55rem}
+  .muted{color:#45506b;font-size:.92rem}
+  .section{margin-top:1.8rem}
+
+  .panel{background:#fff;border:var(--rule);box-shadow:var(--pop);padding:1.4rem}
+  .hero{background:var(--ink);color:#fff;border:var(--rule);box-shadow:var(--pop);padding:2rem;position:relative;overflow:hidden}
+  .hero h1{color:#fff}
+  .hero .muted{color:var(--sky)}
+  .hero .eyebrow{background:var(--yellow);color:var(--ink)}
+  .hero-burst{position:absolute;right:-30px;top:-30px;width:190px;height:190px;background:var(--electric);
+    border:3px solid #fff;border-radius:50%;opacity:.22}
+
+  .status-strip{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.15rem;position:relative}
+  .pill{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:.3rem .75rem;font-size:.82rem;
+    font-weight:700;display:inline-flex;align-items:center;gap:.4rem;box-shadow:3px 3px 0 var(--electric)}
+  .dot-live{width:9px;height:9px;background:var(--red);border-radius:50%}
+
+  .badge{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-size:.84rem;font-weight:800;
+    padding:.1rem .5rem;text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--ink);white-space:nowrap}
+  .t-everyone{background:var(--yellow);color:var(--ink)}
+  .t-data{background:var(--electric);color:#fff}
+  .t-writing{background:var(--movement);color:#fff}
+  .t-content{background:var(--sky);color:var(--ink)}
+  .t-research{background:#fff;color:var(--ink)}
+  .t-partners{background:var(--ink);color:var(--yellow)}
+  .t-college{background:var(--red);color:#fff}
+  .t-penalty{background:var(--black);color:var(--red)}
+  .zone-dc{background:var(--yellow);color:var(--ink)}
+  .zone-top5{background:var(--sky);color:var(--ink)}
+  .zone-climb{background:#fff;color:var(--ink)}
+
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1rem}
+  .grid-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.9rem}
+
+  .card{background:#fff;border:var(--rule);box-shadow:var(--pop-sm);padding:1.05rem}
+  .card.yellow{background:var(--yellow)}
+  .card.sky{background:var(--sky)}
+  .card.navy{background:var(--ink);color:#fff}
+  .card.navy h3{color:#fff}
+  .card.navy .muted{color:var(--sky)}
+  .card.red{background:#fff;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+  .card.red h3,.card.red .big{color:var(--red)}
+
+  .big{font-family:"Archivo Black",sans-serif;font-size:1.5rem;line-height:1;color:var(--ink);margin-bottom:.35rem}
+
+  .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:.9rem 0 1.15rem}
+  .tab-btn{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:.4rem .9rem;
+    font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:.95rem;text-transform:uppercase;
+    letter-spacing:.04em;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .tab-btn:hover{background:var(--sky)}
+  .tab-btn.active{background:var(--ink);color:var(--yellow);box-shadow:3px 3px 0 var(--electric)}
+
+  .table-wrap{overflow-x:auto;border:var(--rule);background:#fff}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th,td{padding:.7rem .75rem;text-align:left;border-bottom:2px solid var(--sky);font-size:.92rem;vertical-align:top}
+  th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;
+    color:var(--yellow);background:var(--ink);border-bottom:3px solid var(--ink);position:sticky;top:0}
+  tbody tr:nth-child(even){background:#fbfaf7}
+  tbody tr:hover{background:var(--sky)}
+  .pts{font-family:"Archivo Black",sans-serif;font-size:1.1rem;color:var(--movement);white-space:nowrap}
+  .pts.neg{color:var(--red)}
+  .rank{font-family:"Archivo Black",sans-serif;font-size:1.25rem;color:var(--ink)}
+  .rank.top{color:var(--red)}
+
+  .tier-box{background:#fff;border:var(--rule);box-shadow:var(--pop-sm);padding:.85rem;text-align:center}
+  .tier-box.final{background:var(--yellow)}
+  .tier-range{font-family:"Barlow Condensed",sans-serif;font-size:.9rem;font-weight:800;color:var(--movement);
+    text-transform:uppercase;letter-spacing:.05em}
+  .tier-name{font-family:"Archivo Black",sans-serif;font-size:1.05rem;text-transform:uppercase;line-height:1.1;margin-top:.15rem}
+
+  .clean-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-top:.55rem;font-size:.93rem}
+  .clean-list li{padding-left:1.1rem;position:relative}
+  .clean-list li::before{content:"\25A0";position:absolute;left:0;color:var(--electric);font-size:.7rem;top:.35rem}
+  .clean-list li strong{color:var(--ink)}
+
+  .note{background:var(--sky);border:var(--rule);padding:1rem 1.15rem;margin-top:1rem;font-size:.92rem}
+  .note.warn{background:#fff;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+  .note strong{color:var(--ink)}
+
+  .strike{background:#fff;border:var(--rule);box-shadow:var(--pop-sm);padding:1rem}
+  .strike .n{font-family:"Archivo Black",sans-serif;font-size:1.35rem;color:var(--ink);margin-bottom:.2rem}
+  .strike.out{background:var(--red);color:#fff}
+  .strike.out .n{color:#fff}
+  .strike.out .muted{color:#ffe3e3}
+
+  /* ---------- modal ---------- */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,26,54,.82);display:none;align-items:center;
+    justify-content:center;padding:1rem;z-index:100}
+  .modal-backdrop.open{display:flex}
+  .modal-card{background:var(--newsprint);border:var(--rule);box-shadow:10px 10px 0 var(--electric);
+    width:min(540px,100%);padding:1.5rem;position:relative;max-height:92vh;overflow:auto}
+  .modal-close{position:absolute;top:.6rem;right:.8rem;background:transparent;border:none;color:var(--ink);
+    font-size:1.7rem;cursor:pointer;line-height:1;font-family:"Archivo Black",sans-serif}
+  .form-stack{display:flex;flex-direction:column;gap:.85rem;margin-top:.9rem}
+  label.field{display:flex;flex-direction:column;gap:.25rem;font-family:"Barlow Condensed",sans-serif;
+    font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
+  input,select,textarea{width:100%;padding:.58rem .7rem;background:#fff;color:var(--black);
+    border:2px solid var(--ink);font-family:"Inter",sans-serif;font-size:.9rem}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--electric);outline-offset:1px}
+  .proof-msg{display:none;background:var(--yellow);border:2px solid var(--ink);color:var(--ink);
+    padding:.65rem .8rem;font-size:.88rem;margin-top:.75rem;font-weight:600}
+
+  .footer{background:var(--ink);color:var(--sky);padding:1.3rem 0;font-size:.88rem;border-top:5px solid var(--yellow);margin-top:2.5rem}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+  .footer a{color:var(--yellow);font-weight:700}
+
+  @media (max-width:600px){
+    .hero{padding:1.4rem}
+    .panel{padding:1.1rem}
+    :root{--pop:4px 4px 0 var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark">U</span><span>Unwatched Points</span></a>
+    <nav class="nav-links">
+      <a href="#prizes" class="btn btn-ghost btn-sm">Prizes</a>
+      <a href="#points" class="btn btn-ghost btn-sm">Points</a>
+      <a href="#bonuses" class="btn btn-ghost btn-sm">Multipliers</a>
+      <a href="#expectations" class="btn btn-ghost btn-sm">Strikes</a>
+      <a href="#leaderboard" class="btn btn-primary btn-sm">Leaderboard</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+
+  <section class="hero">
+    <div class="hero-burst" aria-hidden="true"></div>
+    <span class="eyebrow">Every team. Every member. Rolling.</span>
+    <h1>Unwatched Points<br />&amp; the DC Trip</h1>
+    <p class="muted" style="max-width:68ch;">
+      Whatever you do here — FOIA, data, writing, graphics, research, partnerships, a campus chapter — there are
+      points for it. Nobody has to switch teams to get on the board. Everything counts from the moment you log it,
+      right up until the trip dates are locked in.
+    </p>
+    <div class="status-strip">
+      <span class="pill"><span class="dot-live"></span> Live — rolling cutoff</span>
+      <span class="pill">Top 3 → DC</span>
+      <span class="pill">#4 &amp; #5 → Runner-up package</span>
+      <span class="pill">Updated <span id="last-updated"></span></span>
+      <button type="button" class="btn btn-primary" id="open-proof-hero">Submit proof</button>
+    </div>
+  </section>
+
+  <section id="prizes" class="section grid-2">
+    <div class="panel" style="border-top:10px solid var(--yellow)">
+      <span class="eyebrow">Top 3</span>
+      <h2>The DC trip</h2>
+      <p class="muted" style="margin-top:.35rem;">
+        Come to Washington, D.C. with the Unwatched team for the big push. Open to the top three on the rolling
+        leaderboard — individuals and chapters both — once trip dates are locked in.
+      </p>
+    </div>
+    <div class="panel" style="border-top:10px solid var(--sky)">
+      <span class="eyebrow">#4 and #5</span>
+      <h2>Runner-up package</h2>
+      <ul class="clean-list">
+        <li><strong>Chapter micro-grant (about $100–150):</strong> cash for your chapter's next meeting, town hall or FOIA-thon.</li>
+        <li><strong>Strategy or career call, plus a written recommendation:</strong> a call with Sarah, Esosa, Noah or a podcast guest, and a reference you can use for internships, jobs or grad school.</li>
+        <li><strong>Founding Watchdog title:</strong> listed on the site and the hub, with a vote on next semester's campaigns.</li>
+        <li><strong>Numbered Top 5 drop:</strong> one-off gear that never goes in the regular merch run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="points" class="section panel">
+    <span class="eyebrow">Earn and lose points</span>
+    <h2>The points menu</h2>
+    <p class="muted" style="max-width:72ch;">
+      Start with <strong>Everyone</strong> — those count no matter which team you are on. The rest are the specific
+      work each team already does. Pick your team to see yours.
+    </p>
+
+    <div class="tabs" role="tablist" aria-label="Filter points by team">
+      <button type="button" class="tab-btn active" data-filter="all">All</button>
+      <button type="button" class="tab-btn" data-filter="everyone">Everyone</button>
+      <button type="button" class="tab-btn" data-filter="data">FOIA &amp; Data</button>
+      <button type="button" class="tab-btn" data-filter="writing">Writing</button>
+      <button type="button" class="tab-btn" data-filter="content">Content &amp; Graphics</button>
+      <button type="button" class="tab-btn" data-filter="research">Research</button>
+      <button type="button" class="tab-btn" data-filter="partners">Partnerships</button>
+      <button type="button" class="tab-btn" data-filter="college">College chapters</button>
+      <button type="button" class="tab-btn" data-filter="penalty">Deductions</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you did</th><th>Team</th><th>Points</th><th>Why it counts</th></tr>
+        </thead>
+        <tbody id="points-body"></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Proof.</strong> Points go on once leadership can see the thing: a link, a FOIA confirmation number,
+      an agenda, or a timestamped screenshot. Send it with the <strong>Submit proof</strong> button — it goes into
+      Airtable as Pending and someone checks it. For graphics the timestamp on your file is what decides the
+      12 / 18 / 24-hour bracket, so send it when you finish rather than at the end of the week.
+    </div>
+  </section>
+
+  <section id="graphics" class="section panel">
+    <span class="eyebrow">24-hour clock</span>
+    <h2>Graphics turnaround</h2>
+    <p class="muted" style="margin-bottom:.9rem;max-width:70ch;">
+      Every graphic request runs on a 24-hour deadline. The sooner it lands, the more it is worth. Ask for an
+      extension before the deadline and there is no penalty — the penalty is for going quiet.
+    </p>
+    <div class="grid-4">
+      <div class="card yellow"><div class="big">+40</div><h3>Under 12 hours</h3><p class="muted">Fastest turnaround.</p></div>
+      <div class="card sky"><div class="big">+30</div><h3>12–18 hours</h3><p class="muted">Early, with room to spare.</p></div>
+      <div class="card"><div class="big">+20</div><h3>18–24 hours</h3><p class="muted">On time.</p></div>
+      <div class="card red"><div class="big">−15</div><h3>Past 24 hours</h3><p class="muted">Only if you did not ask first.</p></div>
+    </div>
+  </section>
+
+  <section id="bonuses" class="section panel">
+    <span class="eyebrow">Stack it</span>
+    <h2>Bonuses and multipliers</h2>
+    <div class="grid-3" style="margin-top:.8rem;">
+      <div class="card"><div class="big">+20</div><h3>First timer</h3><p class="muted">Your first FOIA, first Substack or first council comment.</p></div>
+      <div class="card sky"><div class="big">1.5×</div><h3>Cross-team collab</h3><p class="muted">Work with another team or another campus on one piece and everyone involved gets 1.5×.</p></div>
+      <div class="card"><div class="big">2×</div><h3>Sprint weekends</h3><p class="muted">Random 48-hour blitzes called in the group chat before big votes or contract deadlines.</p></div>
+      <div class="card"><div class="big">+50</div><h3>Hot streak</h3><p class="muted">Three different kinds of action in one month — say a FOIA, a Substack and a clip.</p></div>
+      <div class="card yellow" style="grid-column:span 2/auto;">
+        <div class="big">+300 split</div>
+        <h3>Flock cancelled or suspended</h3>
+        <p class="muted">If a city or campus cancels, pauses or votes down an ALPR contract and you or your chapter
+        worked on it, everyone on that campaign splits 300 points.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <span class="eyebrow">Climb</span>
+    <h2>Rank tiers</h2>
+    <div class="grid-5" style="margin-top:.8rem;">
+      <div class="tier-box"><div class="tier-range">0–49</div><div class="tier-name">Records Rookie</div></div>
+      <div class="tier-box"><div class="tier-range">50–149</div><div class="tier-name">FOIA Fighter</div></div>
+      <div class="tier-box"><div class="tier-range">150–299</div><div class="tier-name">Surveillance Sleuth</div></div>
+      <div class="tier-box"><div class="tier-range">300–499</div><div class="tier-name">Chief Watchdog</div></div>
+      <div class="tier-box final"><div class="tier-range">500+</div><div class="tier-name">DC Contender</div></div>
+    </div>
+  </section>
+
+  <section id="expectations" class="section panel">
+    <span class="eyebrow">Working team standards</span>
+    <h2>What we expect</h2>
+    <p class="muted" style="margin-bottom:.9rem;max-width:72ch;">
+      Official members actively work with Unwatched. Community members are welcome to hang out and ask questions —
+      the expectations below are for people holding a team assignment.
+    </p>
+
+    <div class="note" style="margin-top:0;">
+      <h3 style="margin-bottom:.4rem;">Attendance and accountability</h3>
+      <ul class="clean-list" style="margin-top:0;">
+        <li><strong>Show up:</strong> attend required meetings and take part in your assigned team.</li>
+        <li><strong>Say so early:</strong> if you cannot make it, tell Sarah, Grace or Esosa as soon as you know. Emergencies happen — just communicate when you can.</li>
+        <li><strong>Deadlines:</strong> finish assigned work by the agreed date, and ask for an extension <em>before</em> the deadline if you cannot.</li>
+        <li><strong>Keep things private:</strong> internal discussions and sensitive organizational information stay inside the org.</li>
+      </ul>
+    </div>
+
+    <span class="eyebrow" style="margin-top:1.3rem;">Accountability, not punishment</span>
+    <h2 style="margin-bottom:.35rem;">Three strikes</h2>
+    <p class="muted" style="margin-bottom:.9rem;max-width:72ch;">
+      A strike can follow an unexcused absence from a required meeting, not telling anyone you would be away, or
+      dropping an assigned task without an extension or a word to anyone.
+    </p>
+
+    <div class="grid-3">
+      <div class="strike"><div class="n">Strike one</div><p class="muted">A private reminder and a conversation about what is expected.</p></div>
+      <div class="strike"><div class="n">Strike two</div><p class="muted">A formal warning, and a plan to get back on track.</p></div>
+      <div class="strike out"><div class="n">Strike three</div><p class="muted">Leadership reviews your membership. Removal from the working team may follow.</p></div>
+    </div>
+
+    <div class="note warn">
+      <p style="margin-bottom:.5rem;">
+        Strikes are recorded privately, told to the member, and read in context. Excused absences and approved
+        extensions are not strikes. If you think one was given in error, speak to Sarah, Grace or Esosa.
+      </p>
+      <p style="margin-bottom:.5rem;">
+        <strong>Points are not strikes.</strong> Losing points moves your leaderboard score. Strikes are about the
+        working-team expectations above. One does not trigger the other.
+      </p>
+      <p><strong>The goal is accountability, not punishment.</strong> Tell us early and we can cover for each other.</p>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="section panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:.8rem;margin-bottom:.9rem;">
+      <div>
+        <span class="eyebrow">Standings</span>
+        <h2 style="margin-bottom:.2rem;">The board</h2>
+        <p class="muted">Everyone on the roster is listed, including at zero. Approved claims land here by themselves.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="open-proof-board">Submit proof</button>
+    </div>
+
+    <div class="note" style="margin-top:0;margin-bottom:.95rem;">
+      <strong>Ties.</strong> If two people are level at a cutoff line, it goes to whoever reached that score first,
+      then to whoever has done the most different kinds of action.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Campus / track</th><th>Tier</th><th>Points</th><th>Latest</th><th>Zone</th></tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:.7rem;font-size:.85rem;">
+      Standings come straight from Airtable and refresh when you load the page. Approved claims appear here on
+      their own; Pending ones do not count until someone checks the proof.
+    </p>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="proof-modal" role="dialog" aria-modal="true" aria-labelledby="proof-title">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="close-proof" aria-label="Close">&times;</button>
+    <span class="eyebrow">Submission</span>
+    <h2 id="proof-title" style="margin-bottom:.25rem;">Claim your points</h2>
+    <p class="muted">Fill this in, then open Airtable — your answers carry straight across, so you only
+      type them once. <strong>You do not need an Airtable login.</strong> Leadership checks it and your
+      points go on the board.</p>
+    <form class="form-stack" id="proof-form">
+      <label class="field">Your name
+        <select id="pf-who"><option value="">Loading the roster...</option></select>
+      </label>
+      <label class="field" id="pf-name-wrap" style="display:none;">Type your name
+        <input type="text" id="pf-name" placeholder="e.g. Grace" />
+      </label>
+      <label class="field">Campus or track
+        <input type="text" id="pf-school" placeholder="e.g. U-Mich, or General" />
+      </label>
+      <label class="field">What you did
+        <select id="pf-task"></select>
+      </label>
+      <label class="field">Proof — link, number, or a note
+        <textarea id="pf-proof" rows="3" placeholder="Substack link, FOIA confirmation number, agenda link, or where your timestamped screenshot is..."></textarea>
+      </label>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.25rem;">
+        <a class="btn btn-primary" id="go-airtable" style="flex:1;text-align:center;" target="_blank" rel="noopener">Open Airtable and send</a>
+        <button type="button" class="btn btn-outline" id="copy-proof">Copy for Signal</button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin-top:-.2rem;">
+        Attach a screenshot on the Airtable page — there is a file box on it.
+      </p>
+    </form>
+    <div class="proof-msg" id="proof-msg"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Unwatched — points and the DC trip</span>
+    <a href="#points">Back to the points menu</a>
+  </div>
+</footer>
+
+<script>
+// ===========================================================================
+// EDIT HERE. Change the date and the points, save, and reshare the page.
+// ===========================================================================
+// No longer hand-edited: the header shows when the standings were last read.
+// The Airtable form that receives claims. Submissions land in the Points log
+// table as Pending. No login needed, and no Airtable key lives in this page.
+const AIRTABLE_FORM = "https://airtable.com/appX2hJwzpaEYzel4/shrrXAnNoeJHsujGq";
+
+// Standings are read live from Airtable through the Worker, so nobody edits
+// this file to update points. The Worker holds the Airtable token; this page
+// never sees it and the endpoint is read-only.
+const STANDINGS_URL = "https://unwatched-content-bot.unwatched-content-bot.workers.dev/points";
+
+// Filled in by loadStandings() on page load.
+let MEMBERS = [];
+
+const TASKS = [
+  // ---- EVERYONE: counts whatever team you are on -------------------------
+  { action: "File a FOIA or public records request, logged in Airtable", track: "everyone", pts: 25,  why: "The easiest way in, and it uses the Toolkit" },
+  { action: "Get a contract, policy or audit log back", track: "everyone", pts: 75,  why: "A real document is worth more than ten requests" },
+  { action: "Speak at a city council meeting or public hearing", track: "everyone", pts: 100, why: "Public pressure on the record — send the clip or agenda" },
+  { action: "Publish a piece on the Unwatched Substack", track: "everyone", pts: 50,  why: "500 to 5,000 words, any team" },
+  { action: "Post a vertical clip or flyer from the Toolkit", track: "everyone", pts: 15,  why: "Keeps the feed moving day to day" },
+  { action: "Bring a Sunday guest and run the episode package", track: "everyone", pts: 100, why: "Covers the edit, the clips and the captions" },
+  { action: "Recruit a member who then completes one action", track: "everyone", pts: 40,  why: "People who actually show up, not just sign-ups" },
+  { action: "Send a verified breaking news tip with sources", track: "everyone", pts: 25,  why: "Feeds the daily Substack and rapid response" },
+  { action: "Log your hours every week for a full month", track: "everyone", pts: 20,  why: "The hours form is how we see who needs help" },
+  { action: "Run /join in Discord and book your onboarding call", track: "everyone", pts: 10,  why: "One-off, and it links you to everything else" },
+  { action: "Sign and return your volunteer agreement", track: "everyone", pts: 10,  why: "One-off. Nothing else can be approved until this is in" },
+  { action: "Catch a mistake in our own published work and flag it", track: "everyone", pts: 35,  why: "Correcting ourselves first is worth more than never being wrong" },
+  { action: "Answer a new member's question in #questions-and-discussion", track: "everyone", pts: 10,  why: "The people who answer are why anyone stays" },
+  { action: "Write up what was decided in a meeting you attended", track: "everyone", pts: 15,  why: "A decision nobody wrote down gets made again next month" },
+  { action: "Photograph a camera or reader from public space and log where it is", track: "everyone", pts: 20,  why: "Builds the map. Public sidewalks only — never trespass or argue with anyone" },
+
+  // ---- FOIA & DATA -------------------------------------------------------
+  { action: "Log a request in the FOIA table with agency and deadline", track: "data", pts: 15, why: "An untracked request is a request nobody chases" },
+  { action: "Chase a late or denied request", track: "data", pts: 20, why: "Most records arrive because somebody followed up" },
+  { action: "Appeal a denial in writing", track: "data", pts: 60, why: "Agencies deny by reflex, and appeals work more often than people think" },
+  { action: "Get a fee waiver granted on a records request", track: "data", pts: 40, why: "Fees are how agencies price us out. Beating one is reusable" },
+  { action: "Turn records into a chart or slide a writer can use", track: "data", pts: 45, why: "Front-end data work the whole org draws on" },
+  { action: "Fact-check a script or Substack before it goes out", track: "data", pts: 30, why: "Nobody checks their own work" },
+  { action: "Add a claim to the content sources table with its original source", track: "data", pts: 10, why: "This is the record that lets us prove a number later" },
+  { action: "Find what a surveillance contract actually cost and source the figure", track: "data", pts: 45, why: "The price is the part that moves a council member" },
+  { action: "Map every ALPR camera in one city from public records", track: "data", pts: 90, why: "The single most useful thing a data person can hand a reporter" },
+  { action: "Check a vendor's public claims against what the records say", track: "data", pts: 55, why: "The gap between the sales pitch and the audit log is the story" },
+  { action: "Build a FOIA template for an agency type nobody has tried yet", track: "data", pts: 50, why: "Written once, used by every chapter after you" },
+  { action: "Document a records retention or disclosure violation", track: "data", pts: 70, why: "A process failure is often more actionable than the records" },
+
+  // ---- WRITING -----------------------------------------------------------
+  { action: "Write a script for a content creator", track: "writing", pts: 40, why: "Creators film from scripts, not from topics" },
+  { action: "Write a letter to the editor or a local op-ed", track: "writing", pts: 60, why: "Reaches people who will never see the Substack" },
+  { action: "Edit and return another writer's draft within 48 hours", track: "writing", pts: 25, why: "Editing is work, and it unblocks someone else" },
+  { action: "Put a source link beside every fact in your draft", track: "writing", pts: 10, why: "Makes the fact-check take minutes instead of hours" },
+  { action: "Turn a 40-page contract into 400 words anyone can follow", track: "writing", pts: 55, why: "The translation is the whole job" },
+  { action: "Write about surveillance on your own campus, in your own voice", track: "writing", pts: 50, why: "First-person from a student lands differently than analysis" },
+  { action: "Draft a public comment other people can adapt and submit", track: "writing", pts: 45, why: "One draft becomes forty comments in the record" },
+  { action: "Write a headline that gets used", track: "writing", pts: 10, why: "Small, and it decides whether any of the rest gets read" },
+
+  // ---- CONTENT & GRAPHICS ------------------------------------------------
+  { action: "Graphic delivered in under 12 hours", track: "content", pts: 40, why: "Fastest bracket on the 24-hour clock" },
+  { action: "Graphic delivered in 12 to 18 hours", track: "content", pts: 30, why: "Early, with room before the deadline" },
+  { action: "Graphic delivered in 18 to 24 hours", track: "content", pts: 20, why: "On time" },
+  { action: "Film from an approved script and deliver on time", track: "content", pts: 35, why: "The approved-script rule is what keeps us accurate" },
+  { action: "Repost Unwatched on your story without being asked", track: "content", pts: 10, why: "Organic reach costs nothing" },
+  { action: "Share a clip or Substack link in an outside group chat", track: "content", pts: 15, why: "Brings new people in — screenshot it" },
+  { action: "Build a reusable template other people can use", track: "content", pts: 50, why: "One template saves everyone else an hour" },
+  { action: "Make a carousel that explains one record we obtained", track: "content", pts: 35, why: "Turns a PDF nobody opens into something people share" },
+  { action: "Cut a clip from a council meeting recording", track: "content", pts: 30, why: "The footage is already public and nobody is watching it" },
+  { action: "Design something another chapter picks up and reuses", track: "content", pts: 40, why: "The test of a good asset is whether it travels" },
+  { action: "Add captions and alt text before a post goes up", track: "content", pts: 15, why: "Most people watch on mute, and some cannot see it at all" },
+  { action: "Make the same point work on two platforms with different edits", track: "content", pts: 30, why: "A reposted TikTok does not perform on Instagram" },
+
+  // ---- RESEARCH ----------------------------------------------------------
+  { action: "Track three to five surveillance bills for your state for a week", track: "research", pts: 50, why: "Bill number, sponsor, status, next hearing" },
+  { action: "Write the one-page summary on a bill we decide to act on", track: "research", pts: 45, why: "Only the bills we act on need one" },
+  { action: "Build a local contact list: privacy groups, reporters, staffers", track: "research", pts: 30, why: "Contacts are what turn a finding into pressure" },
+  { action: "Flag an opening — a hearing, comment period or contract renewal", track: "research", pts: 35, why: "Timing is most of advocacy" },
+  { action: "Find which vendor supplies your city and when the contract renews", track: "research", pts: 60, why: "A renewal date is a deadline we can organise around" },
+  { action: "Read a city budget and find the surveillance line item", track: "research", pts: 55, why: "It is public, it is boring, and almost nobody does it" },
+  { action: "Summarise a court ruling that changes what agencies must disclose", track: "research", pts: 50, why: "Changes what we can ask for and what they must hand over" },
+  { action: "Follow one bill from introduction to vote and report the outcome", track: "research", pts: 65, why: "Start to finish, including the ones we lose" },
+  { action: "Work out which committee members actually decide a bill", track: "research", pts: 30, why: "Pressure on the wrong person is wasted" },
+
+  // ---- PARTNERSHIPS ------------------------------------------------------
+  { action: "Connect Unwatched with a journalist, lawyer or organization", track: "partners", pts: 50, why: "New allies and new guest leads" },
+  { action: "Get a reporter or researcher to actually use our data", track: "partners", pts: 75, why: "The whole point of collecting it" },
+  { action: "Set up a collab with another creator or group", track: "partners", pts: 60, why: "Content partnerships, agreed with the team first" },
+  { action: "Bring a funding lead to Esosa", track: "partners", pts: 40, why: "Esosa handles grants and anything involving money" },
+  { action: "Get another organization to co-sign a letter or statement", track: "partners", pts: 55, why: "Names beside ours change how a letter is read" },
+  { action: "Book a Sunday guest who says yes", track: "partners", pts: 45, why: "Booking is the hard part, not recording" },
+  { action: "Check in with a partner months after the first conversation", track: "partners", pts: 25, why: "This is the step everyone skips, and it is the whole job" },
+
+  // ---- COLLEGE CHAPTERS --------------------------------------------------
+  { action: "Launch a new college chapter: three members and a first meeting", track: "college", pts: 150, why: "The biggest single move on the board" },
+  { action: "Host or lead a Wednesday student roundtable", track: "college", pts: 60, why: "Keeps the mid-week student slot running" },
+  { action: "Get a student org or the campus paper to cover your work", track: "college", pts: 65, why: "Campus visibility and coalition support" },
+  { action: "Hold an interest meeting and report the sign-ups", track: "college", pts: 45, why: "How a contact list becomes a chapter" },
+  { action: "Keep your campus's student-group rules record current", track: "college", pts: 20, why: "Stops a chapter breaking a rule nobody read" },
+  { action: "File a records request to your own public university", track: "college", pts: 70, why: "Public universities are agencies too, and students have standing" },
+  { action: "Get your student government to pass a resolution", track: "college", pts: 120, why: "A real institutional win, and it travels to other campuses" },
+  { action: "Hand your chapter over properly before you graduate", track: "college", pts: 60, why: "Most campus groups die at graduation. Yours does not have to" },
+
+  // ---- DEDUCTIONS --------------------------------------------------------
+  { action: "Graphic past 24 hours with no extension asked for", track: "penalty", pts: -15, why: "Holds up scheduled posts" },
+  { action: "Missed a deadline without telling anyone first", track: "penalty", pts: -25, why: "Ask before the deadline and this never applies" },
+  { action: "Unexcused absence from a required meeting", track: "penalty", pts: -20, why: "Tell Sarah, Grace or Esosa ahead of time" },
+  { action: "Posted an unverified claim without a fact-check", track: "penalty", pts: -15, why: "Our credibility is the whole product" },
+  { action: "Published a number with no source in the sources table", track: "penalty", pts: -20, why: "A number we cannot trace is a number we cannot defend" },
+  { action: "Took internal discussion outside the org", track: "penalty", pts: -40, why: "Sources and members trust us with things. That has to hold" }
+];
+
+const TRACK_LABEL = {
+  everyone: { text: "Everyone",   cls: "t-everyone" },
+  data:     { text: "FOIA & Data", cls: "t-data" },
+  writing:  { text: "Writing",    cls: "t-writing" },
+  content:  { text: "Content",    cls: "t-content" },
+  research: { text: "Research",   cls: "t-research" },
+  partners: { text: "Partnerships", cls: "t-partners" },
+  college:  { text: "College",    cls: "t-college" },
+  penalty:  { text: "Deduction",  cls: "t-penalty" }
+};
+
+const updatedEl = document.getElementById("last-updated");
+updatedEl.textContent = "loading...";
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function renderTasks(filter){
+  const list = (!filter || filter === "all") ? TASKS : TASKS.filter(t => t.track === filter);
+  document.getElementById("points-body").innerHTML = list.map(t => {
+    const meta = TRACK_LABEL[t.track];
+    const neg  = t.pts < 0;
+    return `<tr>
+      <td><strong>${esc(t.action)}</strong></td>
+      <td><span class="badge ${meta.cls}">${esc(meta.text)}</span></td>
+      <td><span class="pts ${neg ? "neg" : ""}">${neg ? "" : "+"}${t.pts}</span></td>
+      <td class="muted">${esc(t.why)}</td>
+    </tr>`;
+  }).join("");
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTasks(btn.dataset.filter);
+  });
+});
+
+function getTier(p){
+  if (p >= 500) return "DC Contender";
+  if (p >= 300) return "Chief Watchdog";
+  if (p >= 150) return "Surveillance Sleuth";
+  if (p >= 50)  return "FOIA Fighter";
+  return "Records Rookie";
+}
+function getZone(rank, points){
+  // Nobody holds a prize place on zero points, however few people have scored.
+  if (points <= 0) return { label: "Climbing", cls: "zone-climb" };
+  if (rank <= 3) return { label: "DC trip", cls: "zone-dc" };
+  if (rank <= 5) return { label: "Runner-up", cls: "zone-top5" };
+  return { label: "Climbing", cls: "zone-climb" };
 }
 
-body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: var(--navy);
-  color: var(--ink);
-  line-height: 1.5;
+function lbMessage(text){
+  document.getElementById("lb-body").innerHTML =
+    `<tr><td colspan="7" class="muted" style="padding:1.1rem;">${esc(text)}</td></tr>`;
 }
 
-.container {
-  width: min(1100px, 92%);
-  margin: 0 auto;
+function renderLeaderboard(){
+  if (!MEMBERS.length) { lbMessage("Nobody is on the board yet."); return; }
+  const sorted = [...MEMBERS].sort((a, b) => b.points - a.points);
+  document.getElementById("lb-body").innerHTML = sorted.map((m, i) => {
+    const rank = i + 1;
+    const zone = getZone(rank, m.points);
+    return `<tr>
+      <td><span class="rank ${rank <= 3 ? "top" : ""}">${rank}</span></td>
+      <td><strong>${esc(m.name)}</strong></td>
+      <td class="muted">${esc(m.school)}</td>
+      <td><span class="badge t-research">${getTier(m.points)}</span></td>
+      <td><span class="pts">${m.points}</span></td>
+      <td class="muted">${esc(m.latest || "—")}</td>
+      <td><span class="badge ${zone.cls}">${zone.label}</span></td>
+    </tr>`;
+  }).join("");
 }
 
-/* HEADER */
-.topbar {
-  background: #090d1c;
-  color: #fff;
-  border-bottom: 2px solid var(--sky);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+/* ---- proof modal ---- */
+const proofModal = document.getElementById("proof-modal");
+const proofMsg   = document.getElementById("proof-msg");
+const pfTask     = document.getElementById("pf-task");
+
+pfTask.innerHTML = TASKS.filter(t => t.pts > 0)
+  .map(t => `<option value="${esc(t.action)}" data-pts="${t.pts}">${esc(t.action)} (+${t.pts})</option>`).join("");
+
+function openProof(){ proofMsg.style.display = "none"; proofModal.classList.add("open"); }
+function closeProof(){ proofModal.classList.remove("open"); }
+
+["open-proof-hero", "open-proof-board"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", openProof);
+});
+document.getElementById("close-proof").addEventListener("click", closeProof);
+proofModal.addEventListener("click", e => { if (e.target === proofModal) closeProof(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeProof(); });
+
+const val = id => document.getElementById(id).value.trim();
+function chosenPoints(){
+  const o = pfTask.selectedOptions[0];
+  return o ? o.dataset.pts : "";
+}
+function summary(){
+  return `Unwatched points claim\nName: ${claimName()}\nCampus/track: ${val("pf-school")}\n`
+       + `Did: ${pfTask.value} (+${chosenPoints()})\nProof: ${val("pf-proof")}`;
 }
 
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  flex-wrap: wrap;
+// Build the prefilled Airtable form link. Status is set to Pending and hidden,
+// so nobody can mark their own claim Approved.
+function airtableLink(){
+  const p = new URLSearchParams();
+  p.set("prefill_Name", claimName());
+  p.set("prefill_Campus or track", val("pf-school"));
+  p.set("prefill_What they did", pfTask.value);
+  p.set("prefill_Points claimed", chosenPoints());
+  p.set("prefill_Proof", val("pf-proof"));
+  p.set("prefill_Status", "Pending");
+  p.set("hide_Status", "true");
+  return `${AIRTABLE_FORM}?${p.toString()}`;
+}
+function refreshLink(){
+  document.getElementById("go-airtable").href = airtableLink();
+}
+["pf-name", "pf-school", "pf-task", "pf-proof"].forEach(id => {
+  document.getElementById(id).addEventListener("input", refreshLink);
+  document.getElementById(id).addEventListener("change", refreshLink);
+});
+
+document.getElementById("go-airtable").addEventListener("click", () => {
+  proofMsg.textContent = "Airtable is opening in a new tab. Check the details, attach a screenshot if you have one, and press Submit there — it is not sent until you do.";
+  proofMsg.style.display = "block";
+});
+
+document.getElementById("copy-proof").addEventListener("click", () => {
+  navigator.clipboard.writeText(summary()).then(() => {
+    proofMsg.textContent = "Copied. Paste it into Signal and attach your screenshot there.";
+    proofMsg.style.display = "block";
+  }).catch(() => {
+    proofMsg.textContent = "Copy did not work — select your details and copy them by hand.";
+    proofMsg.style.display = "block";
+  });
+});
+
+document.getElementById("proof-form").addEventListener("submit", e => e.preventDefault());
+
+/* ---- the name picker ----
+   Picking from the roster is what makes points land on the right person:
+   a typed name that does not match is counted as a separate person. */
+const pfWho      = document.getElementById("pf-who");
+const pfNameWrap = document.getElementById("pf-name-wrap");
+const OTHER = "__other__";
+
+function fillPicker(){
+  const names = [...MEMBERS].map(m => m.name).sort((a, b) => a.localeCompare(b));
+  pfWho.innerHTML =
+    `<option value="">Pick your name...</option>` +
+    names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") +
+    `<option value="${OTHER}">My name is not on this list</option>`;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: #fff;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
+pfWho.addEventListener("change", () => {
+  const other = pfWho.value === OTHER;
+  pfNameWrap.style.display = other ? "flex" : "none";
+  if (other) document.getElementById("pf-name").focus();
+  refreshLink();
+});
+
+// The name sent to Airtable: the picked one, or the typed one for someone new.
+function claimName(){
+  return pfWho.value && pfWho.value !== OTHER ? pfWho.value : val("pf-name");
 }
 
-.brand-mark {
-  background: var(--sky);
-  color: var(--navy);
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  border-radius: 3px;
+refreshLink();
+
+/* ---- live standings ---- */
+async function loadStandings(){
+  try {
+    const res = await fetch(STANDINGS_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    MEMBERS = Array.isArray(data.members) ? data.members : [];
+    renderLeaderboard();
+    fillPicker();
+    updatedEl.textContent = new Date(data.updated).toLocaleString(undefined, {
+      month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+    });
+  } catch (err) {
+    console.error("Standings failed to load:", err);
+    lbMessage("The standings could not be loaded just now. Refresh in a minute \u2014 submitting proof still works.");
+    updatedEl.textContent = "unavailable";
+    pfWho.innerHTML = `<option value="${OTHER}">Type your name below</option>`;
+    pfWho.value = OTHER;
+    pfNameWrap.style.display = "flex";
+  }
 }
 
-.nav-links {
-  display: flex;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-}
-
-.nav-btn {
-  background: transparent;
-  color: #cdd9ea;
-  border: none;
-  padding: 0.45rem 0.85rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  background: rgba(183, 209, 234, 0.18);
-  color: #fff;
-}
-
-/* MAIN */
-.main-content {
-  padding: 2rem 0 3.5rem;
-}
-
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-}
-
-.hero-card {
-  background: var(--navy-surface);
-  color: #fff;
-  padding: 2.5rem;
-  border-radius: 6px;
-  border: 1.5px solid var(--border);
-  border-left: 8px solid var(--sky);
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--sky);
-  margin-bottom: 0.5rem;
-}
-
-h1, h2 {
-  font-family: "Barlow Condensed", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-  color: #fff;
-}
-
-h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  max-width: 18ch;
-  margin-bottom: 0.85rem;
-}
-
-h2 {
-  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-  margin-bottom: 0.35rem;
-}
-
-.hero-sub {
-  max-width: 58ch;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.section-header {
-  margin-bottom: 1.25rem;
-}
-
-.section-gap {
-  margin-top: 1.5rem;
-}
-
-/* BUTTONS */
-.btn {
-  display: inline-block;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 0.65rem 1.1rem;
-  border: 2px solid transparent;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.btn-sm {
-  padding: 0.4rem 0.8rem;
-  font-size: 0.82rem;
-}
-
-.btn-amber,
-.btn-navy {
-  background: var(--sky);
-  color: var(--navy);
-}
-
-.btn-amber:hover,
-.btn-navy:hover {
-  background: var(--quietude);
-}
-
-.btn-outline-light {
-  background: transparent;
-  color: #fff;
-  border-color: var(--sky);
-}
-
-/* GRIDS & CARDS */
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-}
-
-.card {
-  background: var(--navy-surface);
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  padding: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  color: var(--ink);
-}
-
-.card-dark {
-  background: var(--navy-card);
-  color: #fff;
-  border-color: var(--sky);
-}
-
-.card-dark .muted {
-  color: var(--muted);
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.mt-auto {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-.badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.2rem 0.55rem;
-  border-radius: 3px;
-  align-self: flex-start;
-}
-
-.badge-navy {
-  background: var(--sky);
-  color: var(--navy);
-}
-
-.badge-blue {
-  background: var(--quietude);
-  color: var(--navy);
-}
-
-.badge-amber {
-  background: #23315e;
-  color: var(--sky);
-  border: 1px solid var(--sky);
-}
-
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.35rem;
-}
-
-.chip {
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--quietude);
-  color: var(--navy);
-}
-
-.chip-wip {
-  background: transparent;
-  color: var(--sky);
-  border: 1px dashed var(--sky);
-}
-
-/* JOIN / CHECKLIST */
-.role-selector {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.role-pill {
-  background: var(--navy-surface);
-  border: 1.5px solid var(--border);
-  border-radius: 4px;
-  padding: 0.45rem 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.role-pill.active {
-  background: var(--sky);
-  color: var(--navy);
-  border-color: var(--sky);
-}
-
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.progress-bar {
-  height: 10px;
-  background: #0a0f1f;
-  border-radius: 999px;
-  overflow: hidden;
-  margin: 0.35rem 0 0.75rem;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--sky);
-  transition: width 0.2s ease;
-}
-
-.checklist {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.checklist li label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  cursor: pointer;
-}
-
-.checklist input[type="checkbox"] {
-  margin-top: 0.2rem;
-  width: 17px;
-  height: 17px;
-  accent-color: var(--sky);
-}
-
-.cta-banner {
-  margin-top: 1.5rem;
-  background: var(--navy-card);
-  border: 1.5px solid var(--sky);
-  border-radius: 6px;
-  padding: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-/* CHAPTERS & RECORDS */
-.step-list {
-  padding-left: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.search-row {
-  margin-bottom: 1rem;
-}
-
-.input {
-  width: 100%;
-  max-width: 440px;
-  padding: 0.65rem 0.85rem;
-  border: 1.5px solid var(--border);
-  border-radius: 4px;
-  font-size: 0.95rem;
-  background: var(--navy-surface);
-  color: #fff;
-}
-
-.input::placeholder {
-  color: #8fa3c2;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  background: var(--navy-surface);
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.92rem;
-}
-
-.data-table th,
-.data-table td {
-  padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.data-table th {
-  background: #090d1c;
-  color: var(--sky);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.code-box {
-  background: #090d1c;
-  color: #e6eef7;
-  padding: 1rem;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  font-size: 0.85rem;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-}
-
-/* FOOTER */
-.footer {
-  background: #090d1c;
-  color: var(--muted);
-  padding: 1.2rem 0;
-  font-size: 0.88rem;
-  border-top: 1px solid var(--border);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer a {
-  color: var(--sky);
-  font-weight: 700;
-  text-decoration: none;
-}
+renderTasks("all");
+lbMessage("Loading the standings...");
+loadStandings();
+</script>
+</body>
+</html>
